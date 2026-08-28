@@ -1,0 +1,27 @@
+# Data (huge + generated, never commit)
+data/raw/*
+data/processed/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+
+# Env / secrets
+.env
+*.pem
+*credentials*.json
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Airflow
+airflow/logs/
+airflow/plugins/__pycache__/
+airflow.cfg
+airflow-webserver.pid
+
+# OS / IDE
+.DS_Store
+.vscode/*
+!.vscode/extensions.json

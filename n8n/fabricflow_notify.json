@@ -1,0 +1,71 @@
+{
+  "name": "FabricFlow - Pipeline Complete Notifier",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "fabricflow-pipeline-complete",
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "id": "webhook-node",
+      "name": "Pipeline Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [260, 300]
+    },
+    {
+      "parameters": {
+        "url": "https://api.anthropic.com/v1/messages",
+        "method": "POST",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "x-api-key", "value": "={{ $env.ANTHROPIC_API_KEY }}" },
+            { "name": "anthropic-version", "value": "2023-06-01" },
+            { "name": "content-type", "value": "application/json" }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ { \"model\": \"claude-sonnet-4-6\", \"max_tokens\": 300, \"messages\": [ { \"role\": \"user\", \"content\": \"Write a short, 3-sentence, plain-English run summary for a data pipeline notification, given this JSON: \" + JSON.stringify($json) } ] } }}"
+      },
+      "id": "llm-summary-node",
+      "name": "Summarize Run (LLM)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [500, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "const body = $input.first().json;\nconst summaryText = body.content && body.content[0] ? body.content[0].text : 'Pipeline run finished.';\nconst orig = $('Pipeline Webhook').first().json.body;\nreturn [{ json: {\n  content: `**FabricFlow pipeline finished** \\u2705\\n${summaryText}\\n\\nGold fact_orders rows: ${orig.gold_fact_order_rows}\\nRun ID: ${orig.run_id}`\n}}];"
+      },
+      "id": "format-node",
+      "name": "Format Message",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [740, 300]
+    },
+    {
+      "parameters": {
+        "url": "={{ $env.DISCORD_WEBHOOK_URL }}",
+        "method": "POST",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ { \"content\": $json.content } }}"
+      },
+      "id": "discord-node",
+      "name": "Post to Discord/Slack Webhook",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [980, 300]
+    }
+  ],
+  "connections": {
+    "Pipeline Webhook": { "main": [[{ "node": "Summarize Run (LLM)", "type": "main", "index": 0 }]] },
+    "Summarize Run (LLM)": { "main": [[{ "node": "Format Message", "type": "main", "index": 0 }]] },
+    "Format Message": { "main": [[{ "node": "Post to Discord/Slack Webhook", "type": "main", "index": 0 }]] }
+  },
+  "active": false,
+  "settings": { "executionOrder": "v1" }
+}
