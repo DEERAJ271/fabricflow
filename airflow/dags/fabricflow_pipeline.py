@@ -62,7 +62,7 @@ def notify_n8n(**context):
         cur.execute("SELECT COUNT(*) FROM gold.fact_orders")
         order_count = cur.fetchone()[0]
         cur.execute("SELECT issue_type, SUM(row_count) FROM staging.data_quality_log GROUP BY issue_type")
-        issues = dict(cur.fetchall())
+        issues = {k: int(v) for k, v in cur.fetchall()}
     conn.close()
 
     payload = {
