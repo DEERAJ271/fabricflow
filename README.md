@@ -11,6 +11,8 @@ the result through a **Power BI** dashboard — all reproducible with
 Built by **Deeraj Natarajan** — [portfolio](https://deeraj271.github.io/portfolio) · [GitHub](https://github.com/DEERAJ271)
 
 📐 See [`docs/architecture.md`](docs/architecture.md) for the full diagram.
+![Sales Overview](docs/sales_overview.png)
+![Data Quality Dashboard](docs/data_quality.png)
 
 ## Why this project
 
