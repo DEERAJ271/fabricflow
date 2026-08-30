@@ -13,7 +13,28 @@ Built by **Deeraj Natarajan** — [portfolio](https://deeraj271.github.io/portfo
 📐 See [`docs/architecture.md`](docs/architecture.md) for the full diagram.
 ![Sales Overview](docs/sales_overview.png)
 ![Data Quality Dashboard](docs/data_quality.png)
+## Proof of work
 
+**Docker stack running (all 4 containers):**
+![Docker Compose](docs/Docker%20start%20via%20terminal.png)
+
+**Airflow DAG — full pipeline run, all tasks green:**
+![Airflow DAG](docs/AirflowPipeline.png)
+
+**n8n automation workflow:**
+![n8n Workflow](docs/n8nworkflow.png)
+
+**n8n execution history — proof it actually fired from Airflow:**
+![n8n Executions](docs/n8nexutionlog.png)
+
+**Fabric workspace:**
+![Fabric Workspace](docs/WorkspaceFabricFlow.png)
+
+**Fabric notebook — bronze → silver Delta tables:**
+![Fabric Notebook](docs/Notebookfabric.png)
+
+**Fabric SQL analytics endpoint — gold star schema query:**
+![Fabric SQL Query](docs/Fabric%20sql%20query.png)
 ## Why this project
 
 Employers hiring for Data Analyst / ETL Developer / Data Engineer roles
